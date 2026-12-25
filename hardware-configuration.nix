@@ -14,22 +14,27 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/54ac8b53-4986-4213-a457-2d82be3595d6";
+    { device = "/dev/mapper/cryptroot";
       fsType = "ext4";
     };
 
+  boot.initrd.luks.devices."cryptroot".device = "/dev/disk/by-uuid/3e64167d-0053-4eeb-917d-bb221aa27bbe";
+
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/8831-8A9D";
+    { device = "/dev/disk/by-uuid/794C-9DB8";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   fileSystems."/data" =
-    { device = "/dev/disk/by-uuid/72fd6e93-f428-4291-adca-a4b39fb068c2";
+    { device = "/dev/mapper/cryptdata";
       fsType = "ext4";
     };
 
-  swapDevices = [ ];
+
+  swapDevices = [ { device = "/dev/disk/by-partuuid/9e6bdb2d-6e10-4ab5-b27e-8c5b9c787343"; randomEncryption.enable = true; } ];
+
+  environment.etc."crypttab".text = "cryptdata UUID=3c1f6d1e-3f3e-453c-897e-527c943ae049 /etc/secrets/data.key luks\n";
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

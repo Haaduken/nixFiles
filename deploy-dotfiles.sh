@@ -19,8 +19,7 @@ done < <(find "$SHELL_SRC" -type f -print0)
 
 cp -a --remove-destination "$ROOT/shell-overrides/." "$OVERLAY/"
 
-rm -f "$OVERLAY/assets/pam.d/passwd"
 mkdir -p "$OVERLAY/assets/pam.d"
-printf 'auth include hyprdot-lock\n' > "$OVERLAY/assets/pam.d/passwd"
+ln -sf /etc/pam.d/hyprdot-lock "$OVERLAY/assets/pam.d/passwd"
 
 [[ -e "$HOME/.config/hypr/wallpaper-monitors.json" ]] || printf '{}\n' > "$HOME/.config/hypr/wallpaper-monitors.json"

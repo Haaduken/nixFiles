@@ -41,7 +41,7 @@ hl.config({
             color = 0xee1a1a1a,
         },
         blur = {
-            enabled = true,
+            enabled = false,
             size = 3,
             passes = 1,
             vibrancy = 0.1696,
@@ -61,7 +61,7 @@ hl.config({
         disable_hyprland_logo = false,
     },
     render = {
-        cm_enabled = true,
+        cm_enabled = false,
     },
     input = {
         kb_layout = "us",
