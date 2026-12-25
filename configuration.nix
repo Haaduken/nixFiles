@@ -18,6 +18,12 @@
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.extraEntries = {
+    "windows.conf" = ''
+      title Windows
+      efi /EFI/Microsoft/Boot/bootmgfw.efi
+    '';
+  };
 
   networking.hostName = "FirmHandshake"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -107,6 +113,8 @@
      bash
      kitty
      steam
+     btop
+     efibootmgr
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
