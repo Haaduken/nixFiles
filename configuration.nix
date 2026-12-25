@@ -8,6 +8,8 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./sddm.nix
+      ./hyprland.nix
     ] ++ lib.optional (builtins.pathExists ./local.nix) ./local.nix;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -45,8 +47,7 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  # Enable the GNOME Desktop Environment.
-  services.displayManager.gdm.enable = true;
+  # Keep GNOME Desktop Environment as a backup (SDDM + Hyprland configured in sddm.nix / hyprland.nix).
   services.desktopManager.gnome.enable = true;
   services.gnome.gcr-ssh-agent.enable = false;
 
@@ -89,7 +90,7 @@
 
   programs.nh = {
     enable = true;
-    flake = "/home/hmajeed/repos/nixFiles";
+    flake = "path:/data/repos/nixFiles";
   };
 
   # List packages installed in system profile.

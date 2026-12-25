@@ -1,0 +1,75 @@
+{
+    "appearance": {
+        "font": {
+            "clock": "Noto Sans",
+            "workspaces": "Noto Sans"
+        },
+        "transparency": {
+            "enabled": true
+        }
+    },
+    "background": {
+        "wallpaperEnabled": false
+    },
+    "bar": {
+        "statusIcons": [
+            {
+                "enabled": true,
+                "id": "lockStatus"
+            },
+            {
+                "enabled": true,
+                "id": "audio"
+            },
+            {
+                "enabled": false,
+                "id": "microphone"
+            },
+            {
+                "enabled": false,
+                "id": "kbLayout"
+            },
+            {
+                "enabled": true,
+                "id": "network"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": true,
+                "id": "battery"
+            }
+        ],
+        "tray": {
+            "hiddenIcons": [
+                "easyeffects"
+            ]
+        }
+    },
+    "dashboard": {
+        "showWeather": false
+    },
+    "general": {
+        "apps": {
+            "audio": [
+                "pavucontrol"
+            ],
+            "explorer": [
+                "dolphin"
+            ],
+            "terminal": [
+                "kitty"
+            ]
+        },
+        "idle": {
+            "timeouts": [
+            ]
+        }
+    },
+    "services": {
+        "clockFormat": "TwelveHour",
+        "gpuType": "Nvidia"
+    }
+}
