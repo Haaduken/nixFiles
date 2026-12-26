@@ -18,12 +18,12 @@
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.systemd-boot.extraEntries = {
-    "windows.conf" = ''
-      title Windows
-      efi /EFI/Microsoft/Boot/bootmgfw.efi
-    '';
-  };
+  boot.loader.systemd-boot.extraInstallCommands = ''
+    latest=$(${pkgs.coreutils}/bin/ls -t /boot/loader/entries/nixos-*.conf 2>/dev/null | ${pkgs.coreutils}/bin/head -n1)
+    if [ -n "$latest" ]; then
+      ${pkgs.gnused}/bin/sed -i "s/^default .*/default $(${pkgs.coreutils}/bin/basename "$latest")/" /boot/loader/loader.conf
+    fi
+  '';
 
   networking.hostName = "FirmHandshake"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -115,6 +115,10 @@
      steam
      btop
      efibootmgr
+     chromium
+     vscode
+     deezer-desktop
+     pokemon-colorscripts     
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
